@@ -1,6 +1,13 @@
+// @vitest-environment node
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { lessonLink, withLessonLinks } from "./lesson-links";
 import { PAGES_ROUTER_MAP, filterMappings, splitInlineCode } from "./pages-router-map";
+
+// This file sits in app/(lessons)/architecture/_lib/, four levels below the repo root.
+const REPO_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 
 describe("PAGES_ROUTER_MAP", () => {
   it("links every row to lessons that exist in the module registry", () => {
@@ -8,6 +15,12 @@ describe("PAGES_ROUTER_MAP", () => {
     for (const row of resolved) {
       for (const link of row.links) expect(link.label, link.href).not.toBe("");
     }
+  });
+
+  it("names only files that exist", () => {
+    const files = PAGES_ROUTER_MAP.flatMap((row) => (row.file ? [row.file] : []));
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) expect(existsSync(join(REPO_ROOT, file)), file).toBe(true);
   });
 
   it("covers the Pages Router APIs the cheat sheet points here for", () => {

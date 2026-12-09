@@ -40,9 +40,9 @@ const FILE_TREE = `
   gallery/
   ├── layout.tsx                  renders {children} and {modal}
   ├── page.tsx                    the grid, at /gallery
-  ├── photo/[id]/page.tsx         the full photo page, on a full page load
+  ├── photo/[id]/page.tsx         the full photo page, when nothing intercepts the URL
   └── @modal/                     a slot, so it isn’t part of the URL
-      ├── default.tsx             null, for a full load of a URL the slot can’t match
+      ├── default.tsx             null, when nothing intercepts a photo URL
       ├── page.tsx                null, the slot’s page for /gallery itself
       └── (.)photo/[id]/page.tsx  the modal, on a click from inside the gallery
 `;

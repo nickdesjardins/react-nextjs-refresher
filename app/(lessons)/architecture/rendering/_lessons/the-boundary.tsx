@@ -47,7 +47,7 @@ const THEN_ONE_CLIENT_TREE = `
     return (
       <article>
         <h1>{post.title}</h1>
-        <div dangerouslySetInnerHTML={{ __html: marked(post.body) }} />
+        <div dangerouslySetInnerHTML={{ __html: marked.parse(post.body) }} />
         <button onClick={() => setLiked(!liked)}>{liked ? "Liked" : "Like"}</button>
       </article>
     );

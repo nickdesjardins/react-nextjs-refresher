@@ -24,7 +24,7 @@ const THEN_PER_SOURCE_CACHE = `
   // ...and anything that wasn't a fetch needed a wrapper with key parts.
   const getPopularPackages = unstable_cache(
     async () => db.packages.findMany({ orderBy: { downloads: "desc" }, take: 4 }),
-    ["popular-packages"], // plus any outside values the function reads
+    ["popular-packages"], // plus any variables it uses that aren't arguments
     { revalidate: 3600, tags: ["popular"] },
   );
 `;
@@ -162,13 +162,13 @@ export function CachedComponentsLesson() {
       >
         <p>
           The older caches were set per data source. Each <Code>fetch</Code> carried its own options, and any other
-          data source went through <Code>unstable_cache</Code>, with key parts that had to cover any outside values
-          the function read. The lifetime was a number of seconds. <Code>unstable_cache</Code> still works, but for
+          data source went through <Code>unstable_cache</Code>, with key parts that had to list any variables the
+          function used without taking them as arguments. The lifetime was a number of seconds. <Code>unstable_cache</Code> still works, but for
           most cases <Code>{'"use cache"'}</Code> replaces it in Next.js 16.
         </p>
         <p>
           <Code>{'"use cache"'}</Code> works on any async function or component, whatever it reads. The key comes
-          from the function itself, its arguments and any outside values it uses, so there’s no key array to
+          from the function itself, its arguments and any outside variables it uses, so there’s no key array to
           maintain. <Code>cacheLife</Code> takes a named
           profile. With <Code>{'"hours"'}</Code>, the server reuses the entry for an hour. The first request after
           that still gets the cached output while a fresh one renders in the background, and after a day without

@@ -43,11 +43,12 @@ function SlowLogImpl({ query, lines, rounds, emptyText }: SlowLogProps) {
         {query === "" ? (
           <p>{emptyText}</p>
         ) : (
-          <p className="min-w-0 break-words">
+          <p>
             <output aria-label="Matching lines" className="font-bold tabular-nums text-ink">
               {matches} of {lines}
             </output>{" "}
-            lines match “{query}”
+            {/* break-all: a long query typed without spaces wraps instead of widening the page. */}
+            lines match <span className="break-all">“{query}”</span>
           </p>
         )}
         <CommitCounter label="renders of the log" />

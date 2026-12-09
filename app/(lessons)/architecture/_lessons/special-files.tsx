@@ -107,8 +107,8 @@ const THEN_DOCUMENT_AND_APP = `
 `;
 
 // Now: trimmed from app/layout.tsx, this app's root layout. It lives outside
-// this module's folder because a project has one root layout (fonts, classes
-// and the skip link are left out here).
+// this module's folder because a project has one root layout (fonts, the
+// description, attributes and the skip link are left out here).
 const NOW_ROOT_LAYOUT = `
   // app/layout.tsx: one root layout replaces both files
   import type { Metadata } from "next";

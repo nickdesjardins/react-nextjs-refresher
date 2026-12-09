@@ -164,9 +164,9 @@ export function ServerActionsLesson() {
       >
         <p>
           The old version split one job into three pieces across two files: an endpoint to receive the POST, a submit
-          handler to serialize the form and track loading and errors, and a callback to fetch the list again afterward. The action does the
-          write next to the data, and the fresh page travels back in the same response, so nothing needs a second
-          request.
+          handler to serialize the form and track loading and errors, and a callback to fetch the list again
+          afterward. The action does the write next to the data, and the fresh page travels back in the same response,
+          so nothing needs a second request.
         </p>
         <p>
           Pending and error state didn’t disappear. They moved into React: the next two lessons get them back with{" "}

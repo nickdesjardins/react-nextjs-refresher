@@ -16,7 +16,8 @@ export async function RsvpReplies() {
         {summary.seats === 1 ? "seat" : "seats"}
       </p>
       <p className="mt-1 text-ink-3">Latest replies</p>
-      <ul className="mt-1 grid gap-0.5 text-ink-2">
+      {/* grid-cols-1 is minmax(0, 1fr), so break-words can wrap a long name (up to 40 characters) inside the box. */}
+      <ul className="mt-1 grid grid-cols-1 gap-0.5 text-ink-2">
         {summary.latest.map((reply) => (
           <li key={reply.id}>
             {reply.name}, {reply.seats} {reply.seats === 1 ? "seat" : "seats"}

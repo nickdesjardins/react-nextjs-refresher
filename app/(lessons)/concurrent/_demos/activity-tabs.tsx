@@ -75,8 +75,8 @@ function TabArea({ strategy }: { strategy: Strategy }) {
       <div className="grid gap-1.5">
         <EventLog store={events} title="Effect timeline" emptyText="No effects have run yet." />
         <p className="text-sm text-ink-3">
-          In development, Strict Mode runs one extra cleanup and setup each time a panel mounts or Activity shows
-          it, so you’ll see an extra pair of lines then.
+          In development, Strict Mode runs one extra cleanup and setup each time a panel mounts, so you’ll see an
+          extra pair of lines then.
         </p>
       </div>
     </div>

@@ -64,8 +64,8 @@ const LAYERS: readonly Layer[] = [
  * posts/[slug] drawn as the nested boundaries Next.js turns them into, each
  * with a link to the post that makes it show.
  *
- * A Server Component. The only client code is <ArmFailureButton>, a small
- * island inside the error.tsx layer.
+ * A Server Component. Apart from its links, the only client code is
+ * <ArmFailureButton>, a small island inside the error.tsx layer.
  */
 export function SegmentNesting() {
   // Build the nesting from the inside out: each layer wraps the ones after it.

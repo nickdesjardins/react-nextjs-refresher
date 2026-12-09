@@ -166,7 +166,10 @@ function ProfileCard({ promise, events }: ProfileCardProps) {
 
   const theme = THEMES.find((choice) => choice.value === settings.theme)?.label ?? settings.theme;
   return (
-    <section aria-label="Profile card" className="grid content-start gap-2 rounded-lg border border-rule bg-surface p-4">
+    <section
+      aria-label="Profile card"
+      className="grid grid-cols-1 content-start gap-2 rounded-lg border border-rule bg-surface p-4"
+    >
       <p className="text-sm text-ink-3">Profile card</p>
       <p className="break-words text-2xl font-extrabold text-ink">{settings.displayName}</p>
       <p className="text-sm text-ink-2">Theme: {theme}</p>

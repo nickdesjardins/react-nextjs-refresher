@@ -24,7 +24,8 @@ export const metadata: Metadata = { title: page.title, description: page.summary
  * Action). The router ignores folders that start with "_".
  *
  * The page is a Server Component with no request-time data, so it is
- * prerendered in full. Only the demo islands hydrate in the browser.
+ * prerendered in full. Only its Client Components hydrate in the browser,
+ * such as the demo islands.
  */
 export default function RoutingLabPage() {
   return (

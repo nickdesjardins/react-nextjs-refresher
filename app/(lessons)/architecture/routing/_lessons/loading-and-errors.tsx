@@ -110,7 +110,8 @@ export function LoadingAndErrorsLesson() {
           recommend <Code>retry()</Code>, and the post that fails uses it.
         </p>
         <p>
-          In development, <Code>error.message</Code> is the original message. In production, an error from a Server
+          In development, <Code>error.message</Code> is the original message, and the Next.js dev overlay lists the
+          error as an issue even though <Code>error.tsx</Code> caught it. In production, an error from a Server
           Component reaches the browser with a generic message and a <Code>digest</Code>, a hash that matches the
           entry in the server log, so nothing sensitive leaks into the page.
         </p>

@@ -181,9 +181,8 @@ export function DynamicAndAdvancedLesson() {
           A folder starting with <Code>(.)</Code>, <Code>(..)</Code> or <Code>(...)</Code> is an{" "}
           <strong>intercepting route</strong>. When you navigate to the URL it intercepts from inside the app, it
           renders within the current layout instead of the real page, while the address bar shows the intercepted
-          URL. A refresh
-          or a shared link renders the real page instead. The markers count route segments, not folders, so a slot
-          folder doesn’t count as a level:
+          URL. A refresh or a shared link renders the real page instead. The markers count route segments, not
+          folders, so a slot folder doesn’t count as a level:
         </p>
       </Prose>
 
@@ -229,8 +228,8 @@ export function DynamicAndAdvancedLesson() {
           Now the page or layout receives params as a promise and can hand it to whichever Server Component awaits
           it, and the generated types know the route’s exact keys. <Code>getStaticPaths</Code> became{" "}
           <Code>generateStaticParams</Code>, which returns the param objects themselves, such as{" "}
-          <Code>{'[{ slug: "hello-world" }]'}</Code>. Client Components read the
-          current params with <Code>useParams()</Code> from <Code>next/navigation</Code>.
+          <Code>{'[{ slug: "hello-world" }]'}</Code>. Client Components read the current params with{" "}
+          <Code>useParams()</Code> from <Code>next/navigation</Code>.
         </p>
       </ThenVsNow>
 

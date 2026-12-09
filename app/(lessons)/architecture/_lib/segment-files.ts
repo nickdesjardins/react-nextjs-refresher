@@ -116,7 +116,7 @@ export function outcomeFor(files: SegmentFiles, leaf: Leaf, event: SegmentEvent)
         ? {
             handledBy: "error",
             message:
-              "error.tsx replaces everything inside its boundary, page included, and everything outside it stays on screen. The retry() function it receives re-renders the segment.",
+              "error.tsx replaces everything inside its boundary, page included, and everything outside it stays on screen. The retry() function it receives re-fetches and re-renders the segment.",
           }
         : {
             handledBy: "parent",
