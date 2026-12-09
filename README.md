@@ -2,7 +2,7 @@
 
 A hands-on tour of React 19 and Next.js 16 for developers coming back after a break. Every concept runs live in the page, sits next to the pattern it replaced, and names the file that implements it.
 
-**[Open the live app](https://nickdesjardins.github.io/react-nextjs-refresher/)**
+**[Open the live app](https://react-nextjs-refresher.vercel.app/)**
 
 It works as a playground and as a study guide: read a lesson, use its demo, then open the file the demo names. The old patterns are all here for comparison: class components, `useEffect` fetching, hand-written pending and error state, prop drilling, the Pages Router and client-heavy bundles.
 
@@ -118,7 +118,7 @@ Tests sit next to the code they cover (`*.test.ts` and `*.test.tsx`) and query t
 
 ## The hosted version
 
-The live app runs on [Vercel](https://vercel.com). The GitHub Pages address above forwards there, because GitHub Pages only serves static files and this app needs a Node.js server for Server Actions, streaming and `"use cache"`. The forwarding page is published by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+The live app runs on [Vercel](https://vercel.com), because it needs a Node.js server for Server Actions, streaming and `"use cache"`. GitHub Pages only serves static files, so the project's GitHub Pages address, [nickdesjardins.github.io/react-nextjs-refresher](https://nickdesjardins.github.io/react-nextjs-refresher/), forwards to the live app instead. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes that forwarding page.
 
 Server memory isn't shared between the instances of a serverless host. On the hosted version, demo data such as guestbook entries and votes can reset or differ from one request to the next. Run the app locally to see the demos exactly as the lessons describe them.
 

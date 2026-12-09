@@ -9,7 +9,9 @@ name: Deploy the GitHub Pages forwarding page
 
 on:
   push:
-    branches: [main]
+    # The repository's default branch. The github-pages environment must allow
+    # it too (Settings > Environments > github-pages > Deployment branches).
+    branches: [master]
   workflow_dispatch:
 
 permissions:
