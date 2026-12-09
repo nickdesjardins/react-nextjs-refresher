@@ -44,7 +44,7 @@ describe("RsvpForm", () => {
     const name = screen.getByRole("textbox", { name: "Name" });
     expect(name).toHaveValue("L");
     expect(name).toHaveAttribute("aria-invalid", "true");
-    expect(name).toHaveAccessibleDescription("Enter your name, at least 2 characters.");
+    expect(name).toHaveAccessibleDescription("Enter a made-up name, at least 2 characters.");
     expect(screen.getByRole("textbox", { name: "Email" })).toHaveValue("not-an-email");
     expect(seats).toHaveValue(9);
     expect(seats).toHaveAccessibleDescription("Choose a whole number of seats from 1 to 6.");
@@ -77,5 +77,16 @@ describe("RsvpForm", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Thanks, Lin Park. One seat is saved for you.");
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("");
     expect(screen.getByRole("button", { name: "Send reply" })).toBeEnabled();
+  });
+
+  it("asks for a made-up name and email, and turns off autocomplete on both", () => {
+    render(<RsvpForm />);
+
+    const name = screen.getByRole("textbox", { name: "Name" });
+    expect(name).toHaveAttribute("autocomplete", "off");
+    expect(name).toHaveAccessibleDescription("At least 2 characters. Other visitors can see it, so make one up.");
+    const email = screen.getByRole("textbox", { name: "Email" });
+    expect(email).toHaveAttribute("autocomplete", "off");
+    expect(email).toHaveAccessibleDescription("ada@example.com has already replied: try it. Use a made-up address.");
   });
 });

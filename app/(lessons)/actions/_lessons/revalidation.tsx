@@ -150,7 +150,9 @@ export function RevalidationLesson() {
           </Boundary>
         </div>
         <p className="mt-4 text-xs text-ink-3">
-          The counter lives in server memory, and restarting the server resets it to 0.
+          The counter lives in server memory, so other visitors’ clicks can move it too. Restarting the dev server
+          resets it to 0. On a serverless host like the live site, each instance keeps its own count, so it can reset
+          or differ from one request to the next.
         </p>
       </Demo>
 

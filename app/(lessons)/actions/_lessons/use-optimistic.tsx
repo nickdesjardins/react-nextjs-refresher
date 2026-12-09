@@ -43,10 +43,10 @@ const NOW_USE_OPTIMISTIC = `
   const [thread, addOptimistic] = useOptimistic<ThreadMessage[], ThreadMessage>(messages, addPendingMessage);
 
   async function sendAction(formData: FormData) {
-    // …reads text and failOnPurpose from formData, and checks the text
+    // …reads text and failOnPurpose from formData, then cleans and checks the text
     const id = crypto.randomUUID();
     formRef.current?.reset();
-    addOptimistic({ id, author: "You", text, sending: true });
+    addOptimistic({ id, author: "Visitor", text, sending: true });
 
     const result = await sendMessage({ id, text, failOnPurpose });
     startTransition(() => setError(result.ok ? null : result.error));
@@ -104,7 +104,9 @@ export function UseOptimisticLesson() {
         </Boundary>
         <p className="mt-4 text-xs text-ink-3">
           The server waits 1.2 seconds before answering. Messages live in server memory, the thread keeps the newest
-          six, and restarting the server resets it.
+          six, and restarting the dev server resets it. On a serverless host like the live site, each instance keeps
+          its own copy, so the thread can reset or differ from one request to the next. Other visitors can see what
+          you send, which is why the messages you send are signed “Visitor”.
         </p>
       </Demo>
 

@@ -26,12 +26,13 @@ describe("OptimisticThread", () => {
     const thread = screen.getByRole("log", { name: "Message thread" });
     expect(await within(thread).findByText("Yes, try it")).toBeInTheDocument();
     expect(within(thread).getByText("Sending")).toBeInTheDocument();
+    expect(within(thread).getByText("Visitor")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Message" })).toHaveValue("");
 
     // The server stores the message under the id the browser created, and the
     // fresh list arrives while the Action is still pending.
     const [{ id }] = vi.mocked(sendMessage).mock.calls[0];
-    rerender(<OptimisticThread messages={[...saved, { id, author: "You", text: "Yes, try it" }]} />);
+    rerender(<OptimisticThread messages={[...saved, { id, author: "Visitor", text: "Yes, try it" }]} />);
     await act(async () => {
       result.resolve({ ok: true });
     });
@@ -66,11 +67,31 @@ describe("OptimisticThread", () => {
     const user = userEvent.setup();
     render(<OptimisticThread messages={saved} />);
 
-    // Spaces pass the required attribute, but the action trims them away.
+    // Spaces pass the required attribute, but the action cleans them away.
     await user.type(screen.getByRole("textbox", { name: "Message" }), "   ");
     await user.click(screen.getByRole("button", { name: "Send message" }));
 
     expect(await screen.findByText("Write a message first.")).toBeInTheDocument();
     expect(sendMessage).not.toHaveBeenCalled();
+  });
+
+  it("cleans the text the same way the server does before showing or sending it", async () => {
+    vi.mocked(sendMessage).mockResolvedValue({ ok: true });
+    const user = userEvent.setup();
+    render(<OptimisticThread messages={saved} />);
+    const box = screen.getByRole("textbox", { name: "Message" });
+    const send = screen.getByRole("button", { name: "Send message" });
+
+    // Zero-width spaces survive trim(), but nothing visible is left after cleaning.
+    await user.type(box, String.fromCharCode(0x200b).repeat(3));
+    await user.click(send);
+    expect(await screen.findByText("Write a message first.")).toBeInTheDocument();
+    expect(sendMessage).not.toHaveBeenCalled();
+
+    // A right-to-left override is removed before the message is shown and sent.
+    await user.clear(box);
+    await user.type(box, `Hi${String.fromCharCode(0x202e)} there`);
+    await user.click(send);
+    expect(sendMessage).toHaveBeenCalledWith({ id: expect.any(String), text: "Hi there", failOnPurpose: false });
   });
 });

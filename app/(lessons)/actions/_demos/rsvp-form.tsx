@@ -20,6 +20,12 @@ import { MAX_SEATS, initialRsvpState } from "../_lib/rsvp-types";
  *
  * noValidate turns off the browser's own checks so you can see the server's
  * answers. In a real form, keep the HTML attributes as a first pass.
+ *
+ * Other visitors can see the names this form saves, so the hints ask for
+ * made-up details, and autoComplete="off" asks the browser not to offer saved
+ * ones. It's only a request: some browsers still offer them. A form that asks
+ * for the user's own details should keep autoComplete="name" and
+ * autoComplete="email", so the browser can fill them in.
  */
 export function RsvpForm() {
   const [state, formAction, isPending] = useActionState(submitRsvp, initialRsvpState);
@@ -33,11 +39,16 @@ export function RsvpForm() {
   return (
     <form action={formAction} noValidate aria-busy={isPending} className="grid grid-cols-1 gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Name" htmlFor={nameId} hint="At least 2 characters." error={state.errors.name}>
+        <Field
+          label="Name"
+          htmlFor={nameId}
+          hint="At least 2 characters. Other visitors can see it, so make one up."
+          error={state.errors.name}
+        >
           <Input
             id={nameId}
             name="name"
-            autoComplete="name"
+            autoComplete="off"
             defaultValue={state.values.name}
             aria-invalid={Boolean(state.errors.name)}
             aria-describedby={state.errors.name ? name.errorId : name.hintId}
@@ -46,14 +57,14 @@ export function RsvpForm() {
         <Field
           label="Email"
           htmlFor={emailId}
-          hint="ada@example.com has already replied: try it."
+          hint="ada@example.com has already replied: try it. Use a made-up address."
           error={state.errors.email}
         >
           <Input
             id={emailId}
             name="email"
             type="email"
-            autoComplete="email"
+            autoComplete="off"
             defaultValue={state.values.email}
             aria-invalid={Boolean(state.errors.email)}
             aria-describedby={state.errors.email ? email.errorId : email.hintId}

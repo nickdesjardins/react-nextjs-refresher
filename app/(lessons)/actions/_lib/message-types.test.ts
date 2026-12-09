@@ -4,7 +4,7 @@ import { MESSAGE_LIMITS, addPendingMessage, isMessageId, validateMessageText, ty
 const saved: ThreadMessage[] = [{ id: "m-1", author: "Lin", text: "Hi" }];
 const pending: ThreadMessage = {
   id: "7f1c2a9e-3b4d-4e5f-8a6b-1c2d3e4f5a6b",
-  author: "You",
+  author: "Visitor",
   text: "Hello",
   sending: true,
 };
@@ -17,7 +17,7 @@ describe("addPendingMessage (the useOptimistic reducer)", () => {
 
   it("skips a message the server list already contains", () => {
     // Fresh server data arrived before the Action ended: the saved copy wins.
-    const fresh = [...saved, { id: pending.id, author: "You", text: "Hello" }];
+    const fresh = [...saved, { id: pending.id, author: "Visitor", text: "Hello" }];
     expect(addPendingMessage(fresh, pending)).toBe(fresh);
   });
 });

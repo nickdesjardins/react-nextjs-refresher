@@ -71,7 +71,12 @@ const NOW_USE_ACTION_STATE = `
     const email = fieldDescriptionIds(emailId);
     return (
       <form action={formAction} noValidate aria-busy={isPending}>
-        <Field label="Email" htmlFor={emailId} hint="ada@example.com has already replied: try it." error={state.errors.email}>
+        <Field
+          label="Email"
+          htmlFor={emailId}
+          hint="ada@example.com has already replied: try it. Use a made-up address."
+          error={state.errors.email}
+        >
           <Input
             id={emailId}
             name="email"
@@ -149,7 +154,9 @@ export function UseActionStateLesson() {
           </Boundary>
         </div>
         <p className="mt-4 text-xs text-ink-3">
-          Replies live in server memory, and restarting the server resets them.
+          Replies live in server memory, and restarting the dev server resets them. On a serverless host like the live
+          site, each instance keeps its own copy, so replies can reset or differ from one request to the next. Other
+          visitors can see the names in the summary, so use made-up details.
         </p>
       </Demo>
 

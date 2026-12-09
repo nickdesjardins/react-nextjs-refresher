@@ -18,6 +18,7 @@
  */
 import { refresh, revalidatePath, revalidateTag, updateTag } from "next/cache";
 import { sleep } from "@/lib/sleep";
+import { cleanText } from "./clean-text";
 import { isValidGuestbookEntry, readGuestbookForm } from "./guestbook-types";
 import { readIdeaTitle, type UpvoteResult } from "./idea-types";
 import { isMessageId, validateMessageText, type SendMessageInput, type SendMessageResult } from "./message-types";
@@ -60,7 +61,11 @@ export async function removeGuestbookEntry(id: string): Promise<void> {
   // The id travels with the request, so it is untrusted like any other input.
   // A real app would also check that the signed-in user wrote this entry.
   if (typeof id !== "string") return;
-  if (deleteGuestbookEntry(id)) updateTag(GUESTBOOK_TAG);
+  deleteGuestbookEntry(id);
+  // Expire the list even when nothing was deleted. The entry may already be gone: removed in another tab, shown by a
+  // page saved before a restart, or never held by the server instance that got this request. The re-render then shows
+  // the list as this server has it.
+  updateTag(GUESTBOOK_TAG);
 }
 
 // Lesson 2: useActionState. The action receives the previous state first.
@@ -121,7 +126,7 @@ export async function subscribeToDigest(formData: FormData): Promise<EchoResult>
 
 export async function sendMessage(input: SendMessageInput): Promise<SendMessageResult> {
   await sleep(1200);
-  const text = typeof input?.text === "string" ? input.text.trim() : "";
+  const text = typeof input?.text === "string" ? cleanText(input.text) : "";
   const problem = validateMessageText(text);
   if (problem) return { ok: false, error: problem };
   if (!isMessageId(input.id) || hasMessage(input.id)) {
@@ -132,7 +137,8 @@ export async function sendMessage(input: SendMessageInput): Promise<SendMessageR
     return { ok: false, error: `The server rejected “${text}”, as the switch asked.` };
   }
 
-  insertMessage({ id: input.id, author: "You", text });
+  // Other visitors can see the thread, so saved messages get a neutral author. The optimistic copy uses the same label.
+  insertMessage({ id: input.id, author: "Visitor", text });
   updateTag(MESSAGES_TAG);
   return { ok: true };
 }
@@ -144,7 +150,11 @@ export async function upvoteIdea(id: string): Promise<UpvoteResult> {
   await sleep(500);
   if (typeof id !== "string") return { ok: false, error: "The server refused the idea id." };
   const idea = addVote(id);
-  if (!idea) return { ok: false, error: "That idea was removed before the vote arrived." };
+  if (!idea) {
+    // Re-render on this path too, so an idea this server doesn't have leaves the list along with the answer.
+    updateTag(IDEAS_TAG);
+    return { ok: false, error: "That idea isn't on the board anymore." };
+  }
   updateTag(IDEAS_TAG);
   return { ok: true, title: idea.title, votes: idea.votes };
 }
@@ -153,7 +163,9 @@ export async function upvoteIdea(id: string): Promise<UpvoteResult> {
 export async function removeIdea(id: string): Promise<void> {
   if (typeof id !== "string") return;
   await sleep(300);
-  if (deleteIdea(id)) updateTag(IDEAS_TAG);
+  deleteIdea(id);
+  // Expire the list even when nothing was deleted, as in removeGuestbookEntry.
+  updateTag(IDEAS_TAG);
 }
 
 /** The form's own action: <form action={addIdea}>. */

@@ -5,6 +5,7 @@
  * functions, and the client form needs `initialRsvpState` too. Tests import
  * the validators from here directly.
  */
+import { cleanText } from "./clean-text";
 
 export const MAX_SEATS = 6;
 
@@ -32,11 +33,14 @@ export const initialRsvpState: RsvpState = {
   message: "",
 };
 
-/** Reads the three fields. FormData values can be files or missing, so anything that isn't a string becomes "". */
+/**
+ * Reads the three fields and cleans them with cleanText. FormData values can be files or missing, so anything that
+ * isn't a string becomes "".
+ */
 export function readRsvpForm(formData: FormData): RsvpValues {
   const text = (key: RsvpField) => {
     const value = formData.get(key);
-    return typeof value === "string" ? value.trim() : "";
+    return typeof value === "string" ? cleanText(value) : "";
   };
   return { name: text("name"), email: text("email"), seats: text("seats") };
 }
@@ -48,9 +52,9 @@ export function validateRsvp(values: RsvpValues): RsvpErrors {
   const errors: RsvpErrors = {};
 
   if (values.name.length < 2) {
-    errors.name = "Enter your name, at least 2 characters.";
+    errors.name = "Enter a made-up name, at least 2 characters.";
   } else if (values.name.length > 40) {
-    errors.name = "Keep your name to 40 characters or fewer.";
+    errors.name = "Keep the name to 40 characters or fewer.";
   }
 
   if (!EMAIL_PATTERN.test(values.email) || values.email.length > 80) {

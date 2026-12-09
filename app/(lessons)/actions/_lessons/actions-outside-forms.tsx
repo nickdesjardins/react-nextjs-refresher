@@ -111,7 +111,9 @@ export function ActionsOutsideFormsLesson() {
           <IdeaBoard />
         </Boundary>
         <p className="mt-4 text-xs text-ink-3">
-          Ideas live in server memory, and restarting the server resets them.
+          Ideas live in server memory, and restarting the dev server resets them. On a serverless host like the live
+          site, each instance keeps its own copy, so ideas can reset or differ from one request to the next. Other
+          visitors can see the ideas you add.
         </p>
       </Demo>
 

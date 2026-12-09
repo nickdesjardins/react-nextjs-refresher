@@ -5,6 +5,9 @@ import { getRsvpSummary } from "../_lib/store";
  * replies. getRsvpSummary() is a cached read tagged "actions:rsvps", and
  * submitRsvp calls updateTag with that tag, so a saved reply shows up here in
  * the same response that returns the success message.
+ *
+ * Each name sits in a <bdi>, so a right-to-left name, such as one in Hebrew or
+ * Arabic, can't pull the comma and the seat count after it out of order.
  */
 export async function RsvpReplies() {
   const summary = await getRsvpSummary();
@@ -20,7 +23,7 @@ export async function RsvpReplies() {
       <ul className="mt-1 grid grid-cols-1 gap-0.5 text-ink-2">
         {summary.latest.map((reply) => (
           <li key={reply.id}>
-            {reply.name}, {reply.seats} {reply.seats === 1 ? "seat" : "seats"}
+            <bdi>{reply.name}</bdi>, {reply.seats} {reply.seats === 1 ? "seat" : "seats"}
           </li>
         ))}
       </ul>

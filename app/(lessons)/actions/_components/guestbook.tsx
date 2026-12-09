@@ -13,6 +13,10 @@ import { getGuestbookEntries } from "../_lib/store";
  * is a Server Action. There is no onSubmit, no fetch and no state. It works
  * before JavaScript loads, and after hydration React submits it without a
  * page load.
+ *
+ * Other visitors can see the name, so its hint asks for a made-up one, and the
+ * input sets autoComplete="off" so the browser doesn't offer the visitor's
+ * saved name. Browsers treat it as a request.
  */
 export function GuestbookForm() {
   const nameId = useId();
@@ -20,13 +24,17 @@ export function GuestbookForm() {
 
   return (
     <form action={signGuestbook} className="grid gap-3">
-      <Field label="Name" htmlFor={nameId} hint={`Up to ${GUESTBOOK_LIMITS.name} characters.`}>
+      <Field
+        label="Name"
+        htmlFor={nameId}
+        hint={`Up to ${GUESTBOOK_LIMITS.name} characters. Other visitors can see it, so make one up.`}
+      >
         <Input
           id={nameId}
           name="name"
           required
           maxLength={GUESTBOOK_LIMITS.name}
-          autoComplete="given-name"
+          autoComplete="off"
           aria-describedby={fieldDescriptionIds(nameId).hintId}
         />
       </Field>

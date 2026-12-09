@@ -8,7 +8,10 @@
  *
  * The data lives on globalThis, so the Server Actions and the Server
  * Component render share one copy, and it survives hot reloads in dev.
- * Restarting the server resets it. Every list is capped.
+ * Restarting the server resets it, but next start also saves regenerated
+ * pages to disk, so after a restart a page can show older rows until an
+ * action calls updateTag. On a serverless host, each instance keeps its own
+ * copy. Every list is capped.
  *
  * Reads come in two kinds, and each pairs with one way to show fresh data:
  * - Cached: "use cache" + cacheLife("max") + cacheTag(tag). The result is
@@ -39,7 +42,6 @@ export type RsvpSummary = {
 };
 
 type DemoData = {
-  lastId: number;
   guestbook: GuestbookEntry[];
   rsvps: Rsvp[];
   rsvpTotals: { replies: number; seats: number };
@@ -57,10 +59,10 @@ const SEED_RSVPS: readonly Rsvp[] = [
   { id: "r-seed-2", name: "Grace Hopper", email: "grace@example.com", seats: 1 },
 ];
 
-// Fixed seed values: no clocks or random ids, so prerendering stays deterministic.
+// Fixed seed values: no clocks or random ids, so prerendering stays deterministic. Rows added later get random ids
+// from createId, which only actions call.
 function seed(): DemoData {
   return {
-    lastId: 0,
     guestbook: [
       { id: "g-seed-1", name: "Ada", message: "Signed with a form that posts straight to a server function." },
       { id: "g-seed-2", name: "Lin", message: "No API route, no fetch call, no loading flag." },
@@ -87,10 +89,13 @@ function db(): DemoData {
   return globalForDemo.__actionsLessonStore;
 }
 
+/**
+ * Ids for new rows. They are random rather than a counter, so two server instances, or one server before and
+ * after a restart, are very unlikely to give different rows the same id. Only actions add rows, so the prerender
+ * never calls this.
+ */
 function createId(prefix: string): string {
-  const data = db();
-  data.lastId += 1;
-  return `${prefix}-${data.lastId}`;
+  return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
 }
 
 // Guestbook (/actions#server-actions)

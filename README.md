@@ -41,7 +41,7 @@ npm run build
 npm start            # http://localhost:3000
 ```
 
-Demo data such as guestbook entries, votes and armed failures lives in server memory, so restarting the server resets it. A few demos are slow or fail on purpose, to show loading and error states.
+Demo data such as guestbook entries, votes and armed failures lives in server memory, so restarting the dev server resets it. `npm start` also saves regenerated pages to disk, so after a restart a page can still show the old data until an action updates it, its cache lifetime runs out, or you run `npm run build` again. A few demos are slow or fail on purpose, to show loading and error states.
 
 ## How to read a page
 
@@ -121,6 +121,8 @@ Tests sit next to the code they cover (`*.test.ts` and `*.test.tsx`) and query t
 The live app runs on [Vercel](https://vercel.com), because it needs a Node.js server for Server Actions, streaming and `"use cache"`. GitHub Pages only serves static files, so the project's GitHub Pages address, [nickdesjardins.github.io/react-nextjs-refresher](https://nickdesjardins.github.io/react-nextjs-refresher/), forwards to the live app instead. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes that forwarding page.
 
 Server memory isn't shared between the instances of a serverless host. On the hosted version, demo data such as guestbook entries and votes can reset or differ from one request to the next. Run the app locally to see the demos exactly as the lessons describe them.
+
+The /actions demos have no accounts and no moderation. What a visitor types there, such as a guestbook entry, a message, an idea or an RSVP name, can show up for other visitors, and the lessons say so next to each demo. Before saving, the server removes the invisible controls that can flip the direction of nearby text and limits how many accent marks can stack on one letter, but it doesn't filter what people write. To clear what visitors have posted on your deployment, redeploy it: a new deployment starts again from the seed data.
 
 ## Deploy your own copy
 

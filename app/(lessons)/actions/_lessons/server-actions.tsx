@@ -130,7 +130,9 @@ export function ServerActionsLesson() {
           </Boundary>
         </div>
         <p className="mt-4 text-xs text-ink-3">
-          Entries live in server memory, and the list keeps the newest five. Restarting the server resets them.
+          Entries live in server memory, and the list keeps the newest five. Restarting the dev server resets them. On
+          a serverless host like the live site, each instance keeps its own copy, so entries can reset or differ from
+          one request to the next. Other visitors can see what you post, so use a made-up name.
         </p>
       </Demo>
 

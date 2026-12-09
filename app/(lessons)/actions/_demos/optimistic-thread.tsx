@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { cx } from "@/lib/cx";
 import { sendMessage } from "../_lib/actions";
+import { cleanText } from "../_lib/clean-text";
 import { MESSAGE_LIMITS, addPendingMessage, validateMessageText, type Message, type ThreadMessage } from "../_lib/message-types";
 
 /**
@@ -29,7 +30,8 @@ export function OptimisticThread({ messages }: { messages: Message[] }) {
 
   async function sendAction(formData: FormData) {
     const raw = formData.get("text");
-    const text = typeof raw === "string" ? raw.trim() : "";
+    // The same cleaning the server applies, so the optimistic copy matches the saved one.
+    const text = typeof raw === "string" ? cleanText(raw) : "";
     const problem = validateMessageText(text);
     if (problem) {
       setError(problem);
@@ -42,7 +44,8 @@ export function OptimisticThread({ messages }: { messages: Message[] }) {
     const id = crypto.randomUUID();
     // Clear the box now. React would also reset the form, but only when the action ends.
     formRef.current?.reset();
-    addOptimistic({ id, author: "You", text, sending: true });
+    // The same neutral author the server saves, so the label doesn't change when the saved copy replaces this one.
+    addOptimistic({ id, author: "Visitor", text, sending: true });
 
     const result = await sendMessage({ id, text, failOnPurpose });
     // A state update after an await is outside the action's transition: wrap it again.
