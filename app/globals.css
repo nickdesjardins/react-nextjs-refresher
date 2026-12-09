@@ -1,26 +1,297 @@
+/*
+ * Global styles + design tokens.
+ *
+ * Tailwind CSS 4 is configured "CSS-first": there is no tailwind.config.js.
+ * Design tokens are plain CSS custom properties, and the `@theme inline`
+ * block below maps them to Tailwind utilities (e.g. `bg-paper`, `text-ink-2`,
+ * `border-rule`, `text-client-ink`). Because the variables themselves switch
+ * in dark mode, most components never need `dark:` variants.
+ *
+ * Visual language used throughout the app:
+ *   - "server" (ink blue)  = code that runs only on the server
+ *   - "client" (marigold)  = Client Components that hydrate and run in the browser
+ *   - "then" panels are deliberately faded; "now" panels are crisp
+ */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --paper: #f2f5f4;
+  --surface: #ffffff;
+  --surface-sunken: #e8edeb;
+  --ink: #1c2640;
+  --ink-2: #46506a;
+  --ink-3: #5f6880;
+  --rule: #d3dbd8;
+  --rule-strong: #a9b5b1;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --server: #2b4c8c;
+  --server-wash: #e4eaf5;
+  --client: #c7880a;
+  --client-ink: #885a00;
+  --client-wash: #fbf1dc;
+
+  --danger: #b3261e;
+  --danger-wash: #fbe9e7;
+  --success: #1e7a4c;
+  --success-wash: #e3f4ea;
+
+  --code-bg: #fbfcfb;
+  --code-then-bg: #eef1f0;
+  --flash: #c7880a;
+
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #12182a;
+    --surface: #1a2236;
+    --surface-sunken: #0e1322;
+    --ink: #e3e8f2;
+    --ink-2: #b4bdd0;
+    --ink-3: #8e98ae;
+    --rule: #2b3550;
+    --rule-strong: #46527a;
+
+    --server: #8ea9ec;
+    --server-wash: #1d2a4a;
+    --client: #e9ae3b;
+    --client-ink: #f0bd55;
+    --client-wash: #33270f;
+
+    --danger: #f2867e;
+    --danger-wash: #3a1a1a;
+    --success: #6ccb98;
+    --success-wash: #12301f;
+
+    --code-bg: #0f1526;
+    --code-then-bg: #161c2e;
+    --flash: #e9ae3b;
+
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-server: var(--server);
+  --color-server-wash: var(--server-wash);
+  --color-client: var(--client);
+  --color-client-ink: var(--client-ink);
+  --color-client-wash: var(--client-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-success: var(--success);
+  --color-success-wash: var(--success-wash);
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ------------------------------------------------------------------ base */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem; /* keeps #anchors clear of the sticky header */
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-feature-settings: "kern", "liga";
+}
+
+/*
+ * Selection and focus use neutral ink tones: blue and marigold are reserved
+ * for "Server Component" and "Client Component" everywhere in the app.
+ */
+::selection {
+  background: var(--rule-strong);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------------- prose */
+
+/* Long-form lesson text: capped line length, comfortable rhythm. */
+.prose-lesson {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.prose-lesson > * + * {
+  margin-top: 0.9em;
+}
+.prose-lesson strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+/* Links are ink, not blue: in this app blue means "Server Component". */
+.prose-lesson a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-lesson a:hover {
+  text-decoration-color: var(--ink);
+}
+.prose-lesson ul,
+.prose-lesson ol {
+  padding-left: 1.25rem;
+}
+.prose-lesson ul {
+  list-style: disc;
+}
+.prose-lesson ol {
+  list-style: decimal;
+}
+.prose-lesson li + li {
+  margin-top: 0.35em;
+}
+.prose-lesson li::marker {
+  color: var(--ink-3);
+}
+
+/*
+ * Inline code inside text (rendered by <Code>). Long tokens such as file paths
+ * or JSX may break across lines, so a 360px screen never scrolls sideways;
+ * box-decoration-break repeats the padding and corners on each line.
+ */
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.08em 0.36em;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/*
+ * In table cells, "anywhere" would let the table squeeze a column until paths
+ * break mid-token. break-word keeps each token's full width as the column's
+ * minimum, so columns fit their code and the table scrolls inside its box.
+ */
+td .inline-code,
+th .inline-code {
+  overflow-wrap: break-word;
+}
+
+/* -------------------------------------------------- shiki code blocks */
+
+/*
+ * Shiki runs on the server (see lib/highlight.ts) and emits both themes as
+ * CSS variables (`defaultColor: false`). These rules pick the right one.
+ */
+.code-frame .shiki {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  tab-size: 2;
+  background: transparent !important;
+}
+.code-frame .shiki,
+.code-frame .shiki span {
+  color: var(--shiki-light);
+}
+@media (prefers-color-scheme: dark) {
+  .code-frame .shiki,
+  .code-frame .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+.code-frame .shiki code {
+  display: block;
+  min-width: max-content;
+}
+
+/* "Then" panels look archived: desaturated and a touch lower contrast. */
+.code-frame[data-era="then"] .shiki {
+  filter: saturate(0.2) contrast(0.92);
+}
+
+/* -------------------------------------------- server / client boundaries */
+
+/*
+ * <Boundary> renders a wrapper with data-boundary="server|client". The header
+ * toggle flips <html data-boundaries> so these outlines can be switched off
+ * without re-rendering any React tree (a purely visual concern = CSS, not state).
+ */
+[data-boundary] {
+  position: relative;
+}
+html[data-boundaries="on"] [data-boundary] {
+  border-radius: 10px;
+  outline-offset: 5px;
+}
+html[data-boundaries="on"] [data-boundary="client"] {
+  outline: 1.5px dashed var(--client);
+}
+html[data-boundaries="on"] [data-boundary="server"] {
+  outline: 1.5px solid var(--server);
+}
+html[data-boundaries="on"] [data-boundary]::before {
+  content: attr(data-boundary-label);
+  position: absolute;
+  z-index: 1;
+  top: -0.95rem;
+  left: 0.6rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-boundaries="on"] [data-boundary="client"]::before {
+  background: var(--client-wash);
+  color: var(--client-ink);
+}
+html[data-boundaries="on"] [data-boundary="server"]::before {
+  background: var(--server-wash);
+  color: var(--server);
+}
+
+/* ------------------------------------------------------- render flashes */
+
+/* Used by useCommitFlash(): briefly rings an element each time it commits. */
+@keyframes commit-flash {
+  from {
+    box-shadow: 0 0 0 3px var(--flash);
+  }
+  to {
+    box-shadow: 0 0 0 3px transparent;
+  }
 }

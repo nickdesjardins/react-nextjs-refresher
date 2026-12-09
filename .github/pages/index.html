@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  GitHub Pages entry point for the React & Next.js Refresher.
+
+  The app needs a Node.js server (Server Actions, streaming, "use cache"), so it
+  runs on Vercel, and this page forwards visitors there. The deploy workflow
+  (.github/workflows/pages.yml) replaces __LIVE_APP_URL__ with the app's URL and
+  publishes this file as both index.html and 404.html, so deep links such as
+  /react-nextjs-refresher/hooks land on the same page of the live app.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React &amp; Next.js Refresher</title>
+    <meta
+      name="description"
+      content="A hands-on refresher for modern React 19 and Next.js 16: live demos next to the patterns they replaced."
+    />
+    <link rel="canonical" href="__LIVE_APP_URL__/" />
+    <script>
+      (function () {
+        var path = location.pathname;
+        // A project site lives under /<repository>/; drop that prefix.
+        if (location.hostname.slice(-10) === ".github.io") path = path.replace(/^\/[^/]+/, "") || "/";
+        location.replace("__LIVE_APP_URL__" + path + location.search + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=__LIVE_APP_URL__/" /></noscript>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f2f5f4;
+        --ink: #1c2640;
+        --ink-2: #46506a;
+        --rule: #a9b5b1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #12182a;
+          --ink: #e3e8f2;
+          --ink-2: #b4bdd0;
+          --rule: #46527a;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        color: var(--ink);
+        font: 1.05rem/1.6 ui-sans-serif, system-ui, sans-serif;
+      }
+      main {
+        max-width: 34rem;
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.75rem;
+        letter-spacing: -0.015em;
+      }
+      p {
+        margin: 0.5rem 0;
+        color: var(--ink-2);
+      }
+      a {
+        color: var(--ink);
+        text-decoration-color: var(--rule);
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>React &amp; Next.js Refresher</h1>
+      <p>Opening the live app. If nothing happens, <a href="__LIVE_APP_URL__/">open it here</a>.</p>
+      <p><a href="https://github.com/nickdesjardins/react-nextjs-refresher">Read the source on GitHub</a></p>
+    </main>
+  </body>
+</html>

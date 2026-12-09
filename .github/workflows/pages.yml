@@ -1,0 +1,59 @@
+# Publishes the GitHub Pages address (https://<owner>.github.io/<repo>/) as a
+# forwarding page to the live app on Vercel. GitHub Pages only serves static
+# files, and this app needs a Node.js server, so Pages can't host the app itself.
+#
+# To point the page somewhere else, set a repository variable named
+# LIVE_APP_URL (Settings > Secrets and variables > Actions > Variables), then
+# run this workflow again from the Actions tab.
+name: Deploy the GitHub Pages forwarding page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      LIVE_APP_URL: ${{ vars.LIVE_APP_URL || 'https://react-nextjs-refresher.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fill in the live app URL
+        run: |
+          url="${LIVE_APP_URL%/}"
+          case "$url" in
+            https://*) ;;
+            *) echo "LIVE_APP_URL must start with https:// (got: $url)" >&2; exit 1 ;;
+          esac
+          # Only plain URL characters: the value is pasted into HTML and a script.
+          case "$url" in
+            *[!A-Za-z0-9:/._~-]*) echo "LIVE_APP_URL contains unsupported characters: $url" >&2; exit 1 ;;
+          esac
+          mkdir -p _site
+          sed "s|__LIVE_APP_URL__|$url|g" .github/pages/index.html > _site/index.html
+          cp _site/index.html _site/404.html
+          echo "Forwarding to $url"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
