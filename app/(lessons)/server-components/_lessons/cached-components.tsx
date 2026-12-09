@@ -111,7 +111,7 @@ export function CachedComponentsLesson() {
           "app/(lessons)/server-components/_components/cached-panels.tsx",
           "app/(lessons)/server-components/_lib/data.ts",
         ]}
-        instructions="Reload the page a few times and compare the two times. Then do a hard reload (Ctrl+Shift+R, or Cmd+Shift+R on a Mac) and compare again."
+        instructions="Reload the page a few times and compare the two times. On the dev server, also do a hard reload (Ctrl+Shift+R, or Cmd+Shift+R on a Mac) and compare again."
       >
         <CachedVsRequestDemo />
       </Demo>
@@ -142,9 +142,10 @@ export function CachedComponentsLesson() {
           <Code>getSignedInUser()</Code> as well, and the count still says 1.
         </li>
         <li>
-          A hard reload changes “Generated at” too, and normal reloads after it keep the new time. In development, a
-          request sent with <Code>cache-control: no-cache</Code>, which is what a hard reload and the DevTools
-          “Disable cache” option send, skips the server caches.
+          In development, a hard reload changes “Generated at” too, and normal reloads after it keep the new time: a
+          request sent with <Code>cache-control: no-cache</Code>, which is what a hard reload and the DevTools “Disable
+          cache” option send, skips the server caches. A production build, which is what a deployed site runs, ignores
+          that header, so a hard reload there doesn’t change “Generated at”.
         </li>
       </KeyPoints>
 

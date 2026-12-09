@@ -37,7 +37,7 @@ const THEN_SHALLOW_ROUTING = `
 // Now: trimmed from ../_components/filtered-api-list.tsx and ../_demos/filter-controls.tsx.
 const NOW_SEARCH_PARAMS = `
   // filtered-api-list.tsx: a Server Component, rendered inside <Suspense>
-  export async function FilteredApiList({ searchParams }) {
+  export async function FilteredApiList({ searchParams }: { searchParams: Promise<SearchParamsRecord> }) {
     const { q, sort } = readFilter(await searchParams);
     const apis = sortApis(filterApis(NAVIGATION_APIS, q), sort);
     return <><FilterControls q={q} sort={sort} />{/* …a table of apis… */}</>;
@@ -87,8 +87,8 @@ export function SearchParamsStateLesson({ searchParams }: { searchParams: Promis
         </p>
         <p>
           For a classic search form that navigates on submit, <Code>{"<Form>"}</Code> from <Code>next/form</Code>{" "}
-          does the same job without client code: with a string <Code>action</Code>, submitting makes a client
-          navigation to that URL with the form fields as search params.
+          does the same job without client code of your own: with a string <Code>action</Code>, submitting makes a
+          client navigation to that URL with the form fields as search params.
         </p>
       </Prose>
 
@@ -139,9 +139,9 @@ export function SearchParamsStateLesson({ searchParams }: { searchParams: Promis
           so the first paint was always unfiltered.
         </p>
         <p>
-          Now the server reads the URL on each navigation, filters, and sends back the result as a Server Component
-          render. The browser never downloads rows it doesn’t show, the HTML of a first visit already contains the
-          filtered rows, and the only client code is the input that writes the URL.
+          Now the server reads the URL on each navigation, filters, and sends back only the matching rows as a
+          Server Component render. The HTML of a first visit already contains the filtered rows, and the only client
+          code is the input that writes the URL.
         </p>
       </ThenVsNow>
 

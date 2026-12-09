@@ -112,7 +112,8 @@ function LayerBox({ layer, children }: { layer: Layer; children: ReactNode }) {
       {layer.rearm ? (
         <div className="mt-2 grid gap-1.5">
           <p className="text-sm text-ink-3">
-            It fails on its first request after the server starts. To see the failure again, arm it first:
+            The post starts armed whenever a server process starts, and every visitor shares the switch. To see the
+            failure, arm it first:
           </p>
           <ArmFailureButton />
         </div>

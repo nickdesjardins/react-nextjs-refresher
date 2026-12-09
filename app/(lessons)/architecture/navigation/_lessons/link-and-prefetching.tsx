@@ -76,13 +76,13 @@ export function LinkAndPrefetchingLesson() {
         <p>
           Links also <strong>prefetch</strong>. This app turns on Partial Prefetching (<Code>partialPrefetching</Code>,
           which requires <Code>cacheComponents</Code>). With it, a default <Code>{"<Link>"}</Code> prefetches the
-          route’s <strong>App Shell</strong> when the link scrolls into view: the static parts of the route plus
+          route’s <strong>App Shell</strong> when the link enters the viewport: the static parts of the route plus
           cached content. There is one shell per route, cached in the browser and shared by every link to that
           route, so the cost grows with the number of routes, not links. Content that depends on{" "}
-          <Code>params</Code> or <Code>searchParams</Code>, which the docs call URL data, is never in the shell: it
-          streams in after the click. <Code>{"prefetch={true}"}</Code> adds a per-link prefetch of that URL data,
-          at the cost of roughly one server request per visible link. <Code>{"prefetch={false}"}</Code> turns
-          prefetching off, on viewport and on hover.
+          <Code>params</Code> or <Code>searchParams</Code>, which the docs call URL data, isn’t in the shell, so by
+          default it resolves after the click. <Code>{"prefetch={true}"}</Code> adds a per-link prefetch of that
+          URL data, at the cost of roughly one server request per visible link. <Code>{"prefetch={false}"}</Code>{" "}
+          turns prefetching off, both in view and on hover.
         </p>
         <p>
           Prefetching only happens in production: <Code>next dev</Code> never prefetches, so on a dev server every
@@ -127,9 +127,9 @@ export function LinkAndPrefetchingLesson() {
         ]}
         instructions={
           <>
-            On this dev server the three links behave the same, because nothing is prefetched. To see the
-            difference, run <Code>npm run build</Code> and <Code>npm start</Code>, open the Network panel, and scroll
-            this table into view.
+            In development the three links behave the same, because <Code>next dev</Code> never prefetches. To see
+            the difference, run <Code>npm run build</Code> and <Code>npm start</Code>, open the Network panel, and
+            scroll this table into view.
           </>
         }
       >
@@ -146,12 +146,12 @@ export function LinkAndPrefetchingLesson() {
           the browser loaded a new document and ran every module again.
         </li>
         <li>
-          The first visit to a page on this dev server can take a moment while it compiles. The spinner inside the
+          In development, the first visit to a page can take a moment while it compiles. The spinner inside the
           link during that wait is <Code>useLinkStatus()</Code> reporting <Code>pending</Code>. Once pages are
           compiled the wait is often too short to see, but the playground’s tabs write every change of{" "}
           <Code>pending</Code> to its event log.
         </li>
-        <li>The three message links load the same way here: nothing is prefetched in development.</li>
+        <li>In development, the three message links load the same way: nothing is prefetched.</li>
       </KeyPoints>
 
       <ThenVsNow
@@ -167,14 +167,14 @@ export function LinkAndPrefetchingLesson() {
           Before Next 13, <Code>{"<Link>"}</Code> rendered nothing of its own: it attached its click handler to its
           only child, so you wrote the <Code>{"<a>"}</Code> yourself and used <Code>passHref</Code> to hand the{" "}
           <Code>href</Code> to a custom component. Since Next 13 the link renders the <Code>{"<a>"}</Code>, and props
-          such as <Code>className</Code> go straight to it. An <Code>{"<a>"}</Code> child now fails with “Invalid{" "}
-          {"<Link>"} with {"<a>"} child”, the <Code>new-link</Code> codemod rewrites old links, and Next 16 dropped{" "}
-          <Code>passHref</Code> and <Code>legacyBehavior</Code>.
+          such as <Code>className</Code> go straight to it. In development, an <Code>{"<a>"}</Code> child throws
+          “Invalid {"<Link>"} with {"<a>"} child”. The <Code>new-link</Code> codemod rewrites old links, and{" "}
+          <Code>passHref</Code> and <Code>legacyBehavior</Code> are deprecated.
         </p>
         <p>
           Prefetching changed as well. Before Partial Prefetching, every visible link made its own prefetch. Now
-          links to the same route share one App Shell, and only <Code>{"prefetch={true}"}</Code> asks for
-          link-specific data ahead of the click.
+          links to the same route share one App Shell, and loading a link’s own URL data ahead of the click is
+          opt-in, with <Code>{"prefetch={true}"}</Code>.
         </p>
       </ThenVsNow>
 

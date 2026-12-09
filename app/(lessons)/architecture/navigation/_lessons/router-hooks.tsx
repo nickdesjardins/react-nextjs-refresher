@@ -17,6 +17,7 @@ const page = getPage(architectureModule, "/architecture/navigation");
 const THEN_NEXT_ROUTER = `
   // pages/messages/[id].tsx (Pages Router)
   import { useRouter } from "next/router";
+  import { useEffect, useState } from "react";
 
   export default function Message() {
     const router = useRouter();
@@ -75,7 +76,7 @@ export function RouterHooksLesson() {
           the query as a read-only <Code>URLSearchParams</Code>. <Code>useParams()</Code> returns the values of the
           dynamic segments, or an empty object when the route has none. <Code>useSelectedLayoutSegment()</Code> and{" "}
           <Code>useSelectedLayoutSegments()</Code> return the active segments below the layout that calls them. These
-          are Client Component hooks. Server Components get the same information as props instead: pages receive{" "}
+          are Client Component hooks. Server Components get part of the same information as props: pages receive{" "}
           <Code>params</Code> and <Code>searchParams</Code>, and layouts receive <Code>params</Code>.
         </p>
         <p>
@@ -107,7 +108,7 @@ export function RouterHooksLesson() {
           "app/(lessons)/architecture/navigation/_demos/tab-nav.tsx",
           "app/(lessons)/architecture/navigation/playground/layout.tsx",
         ]}
-        instructions="Add the query string and watch which rows change. Then open the playground, where the same readout sits in the layout, and switch tabs or open a message."
+        instructions="Press “Add ?ref=readout to the URL” and watch which rows change. Then open the playground, where the same readout sits in the layout, and switch tabs or open a message."
       >
         <div className="grid gap-4">
           <Suspense fallback={<RouterHooksReadoutFallback />}>
@@ -181,7 +182,8 @@ export function RouterHooksLesson() {
       <Callout tone="tip">
         <p>
           When only an event handler needs the URL, read <Code>window.location</Code> in the handler instead of
-          calling these hooks. The hooks re-render the component on every navigation and affect prerendering; a
+          calling these hooks. The hooks re-render the component when the URL changes, and{" "}
+          <Code>useSearchParams()</Code> needs a <Code>{"<Suspense>"}</Code> boundary on prerendered routes; a
           handler reads the current value when it runs. The filter in the next lesson does this.
         </p>
       </Callout>

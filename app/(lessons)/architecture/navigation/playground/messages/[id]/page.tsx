@@ -12,7 +12,15 @@ export const metadata: Metadata = {
 
 type MessageParams = Promise<{ id: string }>;
 
-/** Every known message is prerendered. Other ids render at request time and end in notFound(). */
+/**
+ * Every known message is prerendered. Other ids render at request time and
+ * end in notFound(). That call runs inside <Suspense>, after the response has
+ * started streaming, so the not-found UI arrives with status 200 and a
+ * noindex robots tag. In development that happens on every request. In a
+ * production build only the first request for an id gets the 200: that visit
+ * also renders the page again in the background with the id known, which
+ * stores a 404 for it, so later requests get the 404.
+ */
 export function generateStaticParams() {
   return MESSAGES.map((message) => ({ id: message.id }));
 }

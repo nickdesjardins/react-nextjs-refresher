@@ -106,8 +106,8 @@ export function UseTransitionLesson() {
 
       <KeyPoints>
         <li>
-          With the switch on, the tab you click highlights within a few milliseconds. The old panel stays on screen,
-          dimmed, while <Code>isPending</Code> reads <Code>true</Code>.
+          With the switch on, the tab you click highlights at once, long before the changelog is ready. The old panel
+          stays on screen, dimmed, while <Code>isPending</Code> reads <Code>true</Code>.
         </li>
         <li>
           Pick “Settings” while the changelog is still rendering, and the timeline shows the Settings panel on screen

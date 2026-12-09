@@ -12,7 +12,7 @@ const { armFailingPostAction } = vi.hoisted(() => ({
 // The real module is a "use server" file that reaches server-only code.
 vi.mock("../_lib/actions", () => ({ armFailingPostAction }));
 
-const ARMED: ArmResult = { message: "Armed. The next request for the post will throw." };
+const ARMED: ArmResult = { message: "Armed. The next request this server gets for the post will throw, whoever sends it." };
 
 beforeEach(() => {
   armFailingPostAction.mockReset();

@@ -175,13 +175,15 @@ export function DynamicAndAdvancedLesson() {
           <Code>@</Code> is a <strong>slot</strong>, part of a <strong>parallel route</strong>. Slots aren’t
           segments: the parent layout receives each one as a prop next to <Code>children</Code>, which is itself an
           implicit slot, and renders them alongside it. Slots can be navigated independently, and{" "}
-          <Code>default.tsx</Code> says what a slot shows after a full page load when nothing in it matches.
+          <Code>default.tsx</Code> says what a slot shows when nothing in it matches the URL and Next.js has no earlier
+          state to keep, such as after a full page load.
         </p>
         <p>
           A folder starting with <Code>(.)</Code>, <Code>(..)</Code> or <Code>(...)</Code> is an{" "}
-          <strong>intercepting route</strong>. When you navigate to the URL it intercepts from inside the app, it
-          renders within the current layout instead of the real page, while the address bar shows the intercepted
-          URL. A refresh or a shared link renders the real page instead. The markers count route segments, not
+          <strong>intercepting route</strong>. When a client-side navigation that starts in the segment holding the
+          folder, or a page below it, goes to the URL it intercepts, it renders within the current layout instead of
+          the real page, while the address bar shows the intercepted URL. A refresh, a shared link or a link from
+          anywhere else renders the real page instead. The markers count route segments, not
           folders, so a slot folder doesn’t count as a level:
         </p>
       </Prose>

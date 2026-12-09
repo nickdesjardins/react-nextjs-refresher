@@ -32,7 +32,8 @@ export default function PlaygroundLayout({ children }: { children: ReactNode }) 
         <VisitRecorder />
       </Suspense>
 
-      <div className="grid gap-3 pb-6">
+      {/* grid-cols-1 on every grid here: an implicit column would grow to its widest unbreakable content and widen narrow screens. */}
+      <div className="grid grid-cols-1 gap-3 pb-6">
         <p className="text-sm">
           <Link href={lessonHref("persistent-layouts")} className="text-ink-2 underline underline-offset-4 hover:text-ink">
             Back to the navigation lessons
@@ -43,8 +44,8 @@ export default function PlaygroundLayout({ children }: { children: ReactNode }) 
         </h1>
         <p className="max-w-[60ch] text-ink-2">
           One layout with several pages below it. The tabs, the layout panel, the hooks readout and the event log
-          belong to the layout. The page panel holds the current page, and it is the only part that changes when
-          you switch tabs.
+          belong to the layout. The page panel holds the current page, and it is the only part replaced when you
+          switch tabs. Parts of the layout that read the URL, like the tabs and the readout, update in place.
         </p>
         <SessionPanel compact />
       </div>
@@ -55,8 +56,8 @@ export default function PlaygroundLayout({ children }: { children: ReactNode }) 
         </Suspense>
       </Boundary>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section aria-label="Layout panel" className="grid content-start gap-4 rounded-xl border border-rule bg-surface p-4">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section aria-label="Layout panel" className="grid grid-cols-1 content-start gap-4 rounded-xl border border-rule bg-surface p-4">
           <div>
             <h2 className="text-lg font-bold text-ink">The layout</h2>
             <p className="text-sm text-ink-3">playground/layout.tsx stays mounted while you switch tabs.</p>
@@ -74,12 +75,12 @@ export default function PlaygroundLayout({ children }: { children: ReactNode }) 
           </Boundary>
         </section>
 
-        <section aria-label="Page panel" className="grid content-start gap-4 rounded-xl border border-rule bg-surface p-4">
+        <section aria-label="Page panel" className="grid grid-cols-1 content-start gap-4 rounded-xl border border-rule bg-surface p-4">
           {children}
         </section>
       </div>
 
-      <section aria-label="Router hooks readout" className="mt-6 grid gap-3">
+      <section aria-label="Router hooks readout" className="mt-6 grid grid-cols-1 gap-3">
         <div>
           <h2 className="text-lg font-bold text-ink">The URL, as the router hooks see it from the layout</h2>
           <p className="text-sm text-ink-3">

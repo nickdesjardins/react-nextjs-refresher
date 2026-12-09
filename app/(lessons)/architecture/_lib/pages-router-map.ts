@@ -9,9 +9,10 @@
  *   Components, so they aren't used here. getStaticProps and getServerSideProps
  *   have no one-to-one replacement: their rows name the closest pattern.
  *
- * Each row links to the lessons that show the replacement. lesson-links.ts
- * turns those hrefs into lesson titles from the module registry, and its test
- * fails on any href that doesn't exist.
+ * Most rows link to the lessons that show the replacement. The others name a
+ * file to read instead, or nothing when no lesson demonstrates the row.
+ * lesson-links.ts turns those hrefs into lesson titles from the module
+ * registry, and pages-router-map.test.ts fails on any href that doesn't exist.
  */
 
 export type MappingCategory = "routing" | "data" | "navigation";

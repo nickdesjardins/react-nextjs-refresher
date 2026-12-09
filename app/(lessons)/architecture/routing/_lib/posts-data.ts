@@ -70,9 +70,9 @@ const POSTS: readonly Post[] = [
     summary: "The first request after the post is armed throws, so you can watch error.tsx recover.",
     demo: "fails-once",
     paragraphs: [
-      "This post can be armed to fail. The next request for it throws an error before the page can render and disarms it, so the request after that succeeds. The post starts armed when the server starts.",
-      "When the page throws, the closest error.tsx takes its place. Its Try again button calls retry(), which asks the server for a fresh render instead of re-rendering the payload that already failed. The fresh render finds the post disarmed and succeeds.",
-      "The switch lives in server memory, so restarting the server arms the post again.",
+      "This post can be armed to fail. The next request for it throws an error before the page can render and disarms it, so the request after that usually succeeds. The post starts armed whenever a server process starts.",
+      "When the page throws, the closest error.tsx takes its place. Its Try again button calls retry(), which asks the server for a fresh render instead of re-rendering the payload that already failed. The fresh render usually finds the post disarmed and succeeds.",
+      "The switch lives in the server’s memory, and every visitor shares it. Restarting the server arms the post again, and on serverless hosting each instance has its own switch.",
     ],
   },
 ];

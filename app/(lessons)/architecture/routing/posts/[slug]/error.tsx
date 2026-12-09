@@ -57,9 +57,10 @@ export default function PostError({ error, retry }: { error: unknown; retry: () 
             header never went away.
           </p>
           <p>
-            In development you see the original message. A production build replaces the message of a server error
-            with a generic one and keeps the <Code>digest</Code>, so details from the server don’t leak to the
-            browser.
+            In development you see the original message. A production build, like the hosted site, replaces the
+            message of a server error with a generic one and keeps the <Code>digest</Code>, so details from the server
+            don’t leak to the browser. React’s production bundle shortens even that generic message to “Minified React
+            error #441”, and the react.dev address in it gives the full text.
           </p>
         </div>
       </div>

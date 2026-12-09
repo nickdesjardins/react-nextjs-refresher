@@ -9,8 +9,8 @@ export type BoundaryProps = {
 };
 
 /**
- * Marks a region of a demo as server- or client-rendered. When "Show
- * boundaries" is on (header toggle), CSS outlines the region and prints the
+ * Marks a region of a demo as server- or client-rendered. When "Outline
+ * components" is on (header toggle), CSS outlines the region and prints the
  * label. This is a plain wrapper <div>: it adds no JavaScript and can wrap
  * both Server and Client Components.
  */

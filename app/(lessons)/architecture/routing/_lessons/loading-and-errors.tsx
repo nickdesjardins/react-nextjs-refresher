@@ -156,7 +156,7 @@ export function LoadingAndErrorsLesson() {
           "app/(lessons)/architecture/routing/_demos/status-probe.tsx",
           "app/(lessons)/architecture/routing/_lib/status.ts",
         ]}
-        instructions="Press the button. Your browser requests each address and reports the status and robots tag it gets back. In a production build, the slug with no post returns 200 only to the first request the server sees for it, and 404 after that."
+        instructions="Press the button. Your browser requests each address and reports the status and robots tag it gets back. In a production build, the slug with no post returns 200 only to the first request the server sees for it, and 404 after that. On the hosted site, another visitor has usually made that first request already, so expect 404."
       >
         <StatusProbe targets={PROBE_TARGETS} />
       </Demo>
@@ -166,8 +166,9 @@ export function LoadingAndErrorsLesson() {
           The slow post shows “Loading the post” for about two seconds, and the header and sidebar never go away.
         </li>
         <li>
-          The post that fails shows <Code>error.tsx</Code> with the message thrown on the server (a generic message and
-          a digest in production). <strong>Try again</strong> asks the server for a fresh render, which succeeds, so
+          The post that fails shows <Code>error.tsx</Code> with the message thrown on the server. A production build
+          shows a generic message instead, shortened to “Minified React error #441”, and a digest.{" "}
+          <strong>Try again</strong> asks the server for a fresh render, which usually succeeds, so
           the post replaces the error without a page reload.
         </li>
         <li>

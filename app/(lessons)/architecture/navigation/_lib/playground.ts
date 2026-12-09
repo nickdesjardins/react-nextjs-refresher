@@ -51,7 +51,7 @@ export const MESSAGES: readonly Message[] = [
     id: "1",
     from: "Router",
     subject: "Your layout stayed put",
-    body: "You followed a link and only the page changed. The tabs, the counter and the note above belong to the layout, which never re-rendered.",
+    body: "Open this from another playground page and only the page panel is replaced. The tabs, the layout counter and the note belong to the layout, which the server doesn’t render again. The active tab and the hooks readout still update, because they read the URL in the browser.",
   },
   {
     id: "2",

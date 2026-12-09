@@ -105,7 +105,8 @@ export function EventLog({ store, title = "Event log", emptyText = "Nothing logg
           entries.map((entry) => (
             <li key={entry.id} className="flex gap-3">
               <span className="w-16 shrink-0 text-right tabular-nums text-ink-3">+{entry.elapsedMs}ms</span>
-              <span className={TONE_CLASS[entry.tone]}>{entry.message}</span>
+              {/* wrap-anywhere: a long unbroken value, such as echoed input, wraps instead of widening the log. */}
+              <span className={cx("min-w-0 wrap-anywhere", TONE_CLASS[entry.tone])}>{entry.message}</span>
             </li>
           ))
         )}

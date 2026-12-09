@@ -19,6 +19,7 @@ const SERVER_TIME_LABEL = "This page’s Server Components rendered at";
 const THEN_PAGES_ROUTER = `
   // pages/steps.tsx (Pages Router)
   import Router, { useRouter } from "next/router";
+  import { useEffect } from "react";
 
   export default function Steps() {
     const router = useRouter();
@@ -117,7 +118,7 @@ export function ImperativeNavigationLesson() {
         </li>
         <li>After two pushes, Back returns one step at a time. Replaced steps are skipped, because replace overwrote them.</li>
         <li>Refresh changes the server time but not the step: same URL, new server render.</li>
-        <li>The prefetch button logs a warning and requests nothing on this dev server.</li>
+        <li>In development, the prefetch button logs a warning and requests nothing.</li>
       </KeyPoints>
 
       <Prose>
@@ -177,8 +178,10 @@ export function ImperativeNavigationLesson() {
 
       <Callout tone="gotcha">
         <p>
-          Never pass untrusted URLs to <Code>router.push</Code> or <Code>router.replace</Code>. A{" "}
-          <Code>javascript:</Code> URL runs in your page, which opens the door to cross-site scripting.
+          Never pass an unchecked URL to <Code>router.push</Code> or <Code>router.replace</Code>. The router throws
+          on a <Code>javascript:</Code> URL instead of running it, but it follows any other URL, and an external one
+          takes the user to another site: an open redirect. Before navigating to a URL from the query string or a
+          form, check that <Code>new URL(url, location.origin).origin</Code> equals <Code>location.origin</Code>.
         </p>
       </Callout>
     </Lesson>

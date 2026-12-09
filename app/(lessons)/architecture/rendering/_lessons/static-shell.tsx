@@ -155,10 +155,14 @@ export function StaticShellLesson() {
 
       <KeyPoints>
         <li>Each reload changes the request-time stamp: the server renders that hole again for every request.</li>
-        <li>The cached stamp stays put: while its entry is fresh, the component doesn’t run again.</li>
+        <li>
+          The cached stamp stays put across reloads: while the shell and its entry are fresh, the component doesn’t run
+          again.
+        </li>
         <li>
           Expiring the tag in <a href="#caching">the caching lesson</a> re-renders this page in the action’s response,
-          and the cached stamp comes back unchanged: it has no tag, so <Code>updateTag</Code> leaves its entry alone.
+          and in that response the cached stamp is unchanged: it has no tag, so <Code>updateTag</Code> leaves its entry
+          alone.
         </li>
         <li>
           In development, a hard reload (Ctrl+Shift+R, or Cmd+Shift+R on a Mac) or DevTools’ “Disable cache” option
@@ -197,10 +201,12 @@ export function StaticShellLesson() {
         </p>
         <p>
           To see the real shell, run <Code>npm run build</Code>, then <Code>npm start</Code>. The build output lists each
-          route with its symbol, and the cached stamp shows when the build ran until Next.js regenerates the shell. A
-          route takes the shortest lifetime of the caches inside it: this page holds the caching lesson’s{" "}
-          <Code>cacheLife(&quot;hours&quot;)</Code> snapshot, so the build reports a revalidate time of 1 hour for it,
-          and its shell is regenerated after that hour or when the snapshot’s tag is expired.
+          route with its symbol. A route takes the shortest lifetime of the caches inside it: this page holds the
+          caching lesson’s <Code>cacheLife(&quot;hours&quot;)</Code> snapshot, so the build reports a revalidate time of
+          1 hour for it, and its shell is regenerated after that hour or when the snapshot’s tag is expired. The cached
+          stamp shows when the build ran until the first regeneration, which runs it again: entries filled during the
+          build aren’t kept in the running server’s memory. On a serverless host such as Vercel, each instance has its
+          own short-lived memory, so later regenerations can run it again too.
         </p>
       </Callout>
 
@@ -210,6 +216,12 @@ export function StaticShellLesson() {
           result joins the shell, like the source listing in <a href="#server-by-default">the first lesson</a>. An{" "}
           <Code>await readFile()</Code> during render counts as uncached data: it needs{" "}
           <Code>&quot;use cache&quot;</Code> or a Suspense boundary above it.
+        </p>
+        <p>
+          The shell keeps that HTML, but on a page with request-time parts the server still runs the component again
+          for every request to build the RSC payload, so the file has to ship with the server code. Next.js traces a
+          fixed path like the source listing’s. A path built at runtime needs{" "}
+          <Code>outputFileTracingIncludes</Code> in <Code>next.config.ts</Code>.
         </p>
       </Callout>
     </Lesson>

@@ -136,7 +136,8 @@ export function PersistentLayoutsLesson() {
         <p>
           <Code>getLayout</Code> kept a layout alive by having <Code>_app</Code> return the same component tree for
           every page that used it, so React could reconcile it instead of remounting it. The page itself still
-          unmounted on every navigation. To keep page state, you hoisted it into the layout or into a store.
+          unmounted whenever you moved to another page. To keep page state, you hoisted it into the layout or into
+          a store.
         </p>
         <p>
           In the App Router, nesting comes from the folders: a <Code>layout.tsx</Code> wraps every page below it,

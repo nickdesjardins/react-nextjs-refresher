@@ -64,7 +64,8 @@ export default async function PostPage({ params }: PageProps<"/architecture/rout
           <Boundary kind="client" label="<ArmFailureButton> (client)" className="max-w-[60ch]">
             <div className="grid gap-2 rounded-lg border border-rule bg-surface px-4 py-3">
               <p className="text-sm text-ink-2">
-                Arm the post, then reload this page: the reload fails and shows error.tsx again.
+                Arm the post, then reload this page: the reload should fail and show error.tsx. Every visitor shares
+                the switch, so if another request used it first, arm it again.
               </p>
               <ArmFailureButton />
             </div>
@@ -86,7 +87,7 @@ const RENDERED: Record<Post["demo"], { badge: string; detail: string }> = {
   },
   "fails-once": {
     badge: "On request",
-    detail: "The post wasn’t armed, so this request succeeded.",
+    detail: "No armed failure was waiting on the server that handled this request, so it succeeded.",
   },
 };
 

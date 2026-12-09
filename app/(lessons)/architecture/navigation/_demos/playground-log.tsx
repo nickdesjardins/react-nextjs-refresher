@@ -31,7 +31,7 @@ export function PlaygroundEventLog() {
       <EventLog
         store={store}
         title="Playground event log"
-        emptyText="Switch tabs or add to a counter. Lines from links, effects and refreshes show up here."
+        emptyText="Switch tabs or refresh the Server Components. Lines from links, effects and refreshes show up here."
       />
       <p className="text-sm text-ink-3">
         In development, Strict Mode adds an extra cleanup and setup right after a page’s effect first runs, and can
